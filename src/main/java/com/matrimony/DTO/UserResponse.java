@@ -1,12 +1,18 @@
 package com.matrimony.DTO;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+
+import com.matrimony.Model.ActivityStatus;
+import com.matrimony.Model.DeletionReason;
 import com.matrimony.Model.Gender;
 import com.matrimony.Model.RegistrationStatus;
-import lombok.Setter;
-import lombok.Getter;
 
-@Getter @Setter
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
 public class UserResponse {
 
     private Long id;
@@ -15,4 +21,10 @@ public class UserResponse {
     private Gender gender;
     private LocalDate dateOfBirth;
     private RegistrationStatus status;
+    private ActivityStatus activity;
+    private int reportCount;
+    private DeletionReason deletionReason;
+    private String deletionComment;
+    private String updatedBy;
+    private LocalDateTime updatedAt;
 }

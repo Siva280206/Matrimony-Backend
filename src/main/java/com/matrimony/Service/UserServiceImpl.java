@@ -1,0 +1,207 @@
+package com.matrimony.Service;
+
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
+import com.matrimony.DTO.UserDeleteRequest;
+import com.matrimony.DTO.UserRegistrationRequest;
+import com.matrimony.DTO.UserReportRequest;
+import com.matrimony.DTO.UserResponse;
+import com.matrimony.DTO.UserUpdateRequest;
+import com.matrimony.Model.ActivityStatus;
+import com.matrimony.Model.Gender;
+import com.matrimony.Model.RegistrationStatus;
+import com.matrimony.Model.User;
+import com.matrimony.Repository.UserRepo;
+
+@Service
+public class UserServiceImpl implements UserService {
+
+    private final UserRepo userRepo;
+
+    public UserServiceImpl(UserRepo userRepo) {
+        this.userRepo = userRepo;
+    }
+
+    @Override
+    public UserResponse registerUser(UserRegistrationRequest request) {
+        if (request == null) {
+            throw new IllegalArgumentException("Registration request body is required");
+        }
+        if (request.getFullName() == null || request.getFullName().isBlank()) {
+            throw new IllegalArgumentException("Full name is required");
+        }
+        if (request.getEmail() == null || request.getEmail().isBlank()) {
+            throw new IllegalArgumentException("Email is required");
+        }
+        if (request.getPassword() == null || request.getPassword().isBlank()) {
+            throw new IllegalArgumentException("Password is required");
+        }
+        if (request.getGender() == null) {
+            throw new IllegalArgumentException("Gender is required");
+        }
+        if (request.getDateOfBirth() == null) {
+            throw new IllegalArgumentException("Date of birth is required");
+        }
+
+        String normalizedEmail = request.getEmail().trim().toLowerCase();
+        if (userRepo.existsByEmail(normalizedEmail)) {
+            throw new IllegalArgumentException("Email is already registered: " + normalizedEmail);
+        }
+
+        User user = new User();
+        user.setFullName(request.getFullName().trim());
+        user.setEmail(normalizedEmail);
+        user.setPassword(request.getPassword());
+        user.setGender(request.getGender());
+        user.setDateOfBirth(request.getDateOfBirth());
+        user.setStatus(RegistrationStatus.PENDING);
+        user.setActivity(ActivityStatus.ACTIVE);
+        user.setReportCount(0);
+        user.setUpdatedBy(normalizedEmail);
+
+        User savedUser = userRepo.save(user);
+        return mapToResponse(savedUser);
+    }
+
+    @Override
+    public UserResponse getUserById(Long id) {
+        User user = userRepo.findById(id)
+                .orElseThrow(() -> new RuntimeException("User not found with id: " + id));
+        return mapToResponse(user);
+    }
+
+    @Override
+    public UserResponse updateUser(Long id, UserUpdateRequest request) {
+        if (request == null) {
+            throw new IllegalArgumentException("Update request body is required");
+        }
+
+        User user = getActiveUserOrThrow(id);
+
+        if (request.getFullName() != null) {
+            if (request.getFullName().isBlank()) {
+                throw new IllegalArgumentException("Full name cannot be blank");
+            }
+            user.setFullName(request.getFullName().trim());
+        }
+        if (request.getPassword() != null) {
+            if (request.getPassword().isBlank()) {
+                throw new IllegalArgumentException("Password cannot be blank");
+            }
+            user.setPassword(request.getPassword());
+        }
+        if (request.getGender() != null) {
+            user.setGender(request.getGender());
+        }
+        if (request.getDateOfBirth() != null) {
+            user.setDateOfBirth(request.getDateOfBirth());
+        }
+
+        if (request.getUpdatedBy() != null && !request.getUpdatedBy().isBlank()) {
+            user.setUpdatedBy(request.getUpdatedBy().trim());
+        } else {
+            user.setUpdatedBy(user.getEmail());
+        }
+
+        User updatedUser = userRepo.save(user);
+        return mapToResponse(updatedUser);
+    }
+
+    @Override
+    public UserResponse deleteUser(Long id, UserDeleteRequest request) {
+        if (request == null) {
+            throw new IllegalArgumentException("Delete request body is required");
+        }
+        if (request.getDeletionReason() == null) {
+            throw new IllegalArgumentException("Deletion reason is required (REPORT, ADMIN, or MARRIED)");
+        }
+        if (request.getDeletionComment() == null || request.getDeletionComment().isBlank()) {
+            throw new IllegalArgumentException("Deletion comment is required");
+        }
+
+        User user = getActiveUserOrThrow(id);
+
+        user.setActivity(ActivityStatus.INACTIVE);
+        user.setDeletionReason(request.getDeletionReason());
+        user.setDeletionComment(request.getDeletionComment().trim());
+
+        if (request.getUpdatedBy() != null && !request.getUpdatedBy().isBlank()) {
+            user.setUpdatedBy(request.getUpdatedBy().trim());
+        } else {
+            user.setUpdatedBy(user.getEmail());
+        }
+
+        User deactivatedUser = userRepo.save(user);
+        return mapToResponse(deactivatedUser);
+    }
+
+    @Override
+    public UserResponse reportUser(Long reportedUserId, UserReportRequest request) {
+        if (request == null || request.getReporterId() == null) {
+            throw new IllegalArgumentException("Reporter ID is required");
+        }
+        if (request.getReporterId().equals(reportedUserId)) {
+            throw new IllegalArgumentException("A user cannot report themselves");
+        }
+
+        User reporter = getActiveUserOrThrow(request.getReporterId());
+        User reportedUser = getActiveUserOrThrow(reportedUserId);
+
+        int newReportCount = reportedUser.getReportCount() + 1;
+        reportedUser.setReportCount(newReportCount);
+
+        if (newReportCount > 3) {
+            reportedUser.setStatus(RegistrationStatus.PENDING);
+        }
+
+        reportedUser.setUpdatedBy(reporter.getEmail());
+
+        User updatedUser = userRepo.save(reportedUser);
+        return mapToResponse(updatedUser);
+    }
+
+    @Override
+    public List<UserResponse> getOppositeGenderUsers(Long userId) {
+        User currentUser = getActiveUserOrThrow(userId);
+
+        Gender oppositeGender = (currentUser.getGender() == Gender.MALE)
+                ? Gender.FEMALE
+                : Gender.MALE;
+
+        return userRepo.findByGenderAndActivityAndStatus(
+                        oppositeGender,
+                        ActivityStatus.ACTIVE,
+                        RegistrationStatus.APPROVED)
+                .stream()
+                .map(UserServiceImpl::mapToResponse)
+                .toList();
+    }
+
+    private User getActiveUserOrThrow(Long id) {
+        User user = userRepo.findById(id)
+                .orElseThrow(() -> new RuntimeException("User not found with id: " + id));
+        if (user.getActivity() != ActivityStatus.ACTIVE) {
+            throw new IllegalStateException("User account is inactive with id: " + id);
+        }
+        return user;
+    }
+
+    public static UserResponse mapToResponse(User user) {
+        UserResponse response = new UserResponse();
+        response.setId(user.getId());
+        response.setFullName(user.getFullName());
+        response.setEmail(user.getEmail());
+        response.setGender(user.getGender());
+        response.setDateOfBirth(user.getDateOfBirth());
+        response.setStatus(user.getStatus());
+        response.setActivity(user.getActivity());
+        response.setReportCount(user.getReportCount());
+        response.setDeletionReason(user.getDeletionReason());
+        response.setDeletionComment(user.getDeletionComment());
+        response.setUpdatedBy(user.getUpdatedBy());
+        response.setUpdatedAt(user.getUpdatedAt());
+        return response;
+    }
+}

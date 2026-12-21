@@ -1,8 +1,8 @@
-
 package com.matrimony.Service;
 
 import java.util.List;
 
+import com.matrimony.DTO.AdminValidationRequest;
 import com.matrimony.DTO.UserResponse;
 
 public interface AdminService {
@@ -14,6 +14,8 @@ public interface AdminService {
     UserResponse approveUser(Long id);
 
     UserResponse rejectUser(Long id);
+
+    UserResponse validateUser(Long id, AdminValidationRequest request);
 
     List<UserResponse> getApprovedUsers();
 
