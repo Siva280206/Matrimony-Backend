@@ -15,7 +15,7 @@ import com.matrimony.DTO.UserResponse;
 import com.matrimony.Service.AdminService;
 
 @RestController
-@RequestMapping("/api/admin")
+@RequestMapping("/api/admin/users")
 public class AdminController {
 
     private final AdminService adminService;
@@ -29,34 +29,34 @@ public class AdminController {
         return ResponseEntity.ok(adminService.getAllUsers());
     }
 
-    @GetMapping("/users/pending")
+    @GetMapping("/pending")
     public ResponseEntity<List<UserResponse>> getPendingUsers() {
         return ResponseEntity.ok(adminService.getPendingUsers());
     }
 
-    @PutMapping("/users/{id}/approve")
+    @PutMapping("/{id}/approve")
     public ResponseEntity<UserResponse> approveUser(@PathVariable Long id) {
         return ResponseEntity.ok(adminService.approveUser(id));
     }
 
-    @PutMapping("/users/{id}/reject")
+    @PutMapping("/{id}/reject")
     public ResponseEntity<UserResponse> rejectUser(@PathVariable Long id) {
         return ResponseEntity.ok(adminService.rejectUser(id));
     }
 
-    @PutMapping("/users/{id}/validate")
+    @PutMapping("/id}/validate")
     public ResponseEntity<UserResponse> validateUser(
             @PathVariable Long id,
             @RequestBody AdminValidationRequest request) {
         return ResponseEntity.ok(adminService.validateUser(id, request));
     }
 
-    @GetMapping("/users/approved")
+    @GetMapping("/approved")
     public ResponseEntity<List<UserResponse>> getApprovedUsers() {
         return ResponseEntity.ok(adminService.getApprovedUsers());
     }
 
-    @GetMapping("/users/rejected")
+    @GetMapping("/rejected")
     public ResponseEntity<List<UserResponse>> getRejectedUsers() {
         return ResponseEntity.ok(adminService.getRejectedUsers());
     }

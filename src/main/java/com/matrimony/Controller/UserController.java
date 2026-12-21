@@ -31,7 +31,7 @@ public class UserController {
         this.userService = userService;
     }
 
-    // User Registration
+    
     @PostMapping("/register")
     public ResponseEntity<UserResponse> registerUser(
             @RequestBody UserRegistrationRequest request) {
@@ -40,7 +40,7 @@ public class UserController {
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
-    // Get User By ID
+   
     @GetMapping("/{id}")
     public ResponseEntity<UserResponse> getUserById(
             @PathVariable Long id) {
@@ -48,7 +48,7 @@ public class UserController {
         return ResponseEntity.ok(userService.getUserById(id));
     }
 
-    // Update User Profile
+
     @PutMapping("/{id}")
     public ResponseEntity<UserResponse> updateUser(
             @PathVariable Long id,
@@ -57,7 +57,6 @@ public class UserController {
         return ResponseEntity.ok(userService.updateUser(id, request));
     }
 
-    // Soft Delete User (sets activity to INACTIVE with reason and comment)
     @DeleteMapping("/{id}")
     public ResponseEntity<UserResponse> deleteUser(
             @PathVariable Long id,
@@ -66,7 +65,7 @@ public class UserController {
         return ResponseEntity.ok(userService.deleteUser(id, request));
     }
 
-    // Report a User (if reportCount > 3, status resets to PENDING)
+    
     @PostMapping("/{id}/report")
     public ResponseEntity<UserResponse> reportUser(
             @PathVariable Long id,
@@ -75,7 +74,7 @@ public class UserController {
         return ResponseEntity.ok(userService.reportUser(id, request));
     }
 
-    // View Opposite Gender Profiles (active & approved only)
+    
     @GetMapping("/opposite-gender")
     public ResponseEntity<List<UserResponse>> getOppositeGenderUsers(
             @RequestParam Long userId) {

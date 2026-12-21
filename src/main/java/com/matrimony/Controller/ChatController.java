@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-// @RestController // Disabled for Phase 1; ChatService will be implemented in the next phase
+@RestController
 @RequestMapping("/api/chats")
 public class ChatController {
 
@@ -21,7 +21,7 @@ public class ChatController {
         this.chatService = chatService;
     }
 
-    // Send Message
+    
     @PostMapping("/send")
     public ResponseEntity<MessageResponse> sendMessage(
             @RequestBody MessageRequest request) {
@@ -30,7 +30,7 @@ public class ChatController {
                 chatService.sendMessage(request));
     }
 
-    // Get Conversation Messages
+
     @GetMapping("/{conversationId}")
     public ResponseEntity<List<MessageResponse>>
             getConversation(
@@ -40,7 +40,7 @@ public class ChatController {
                 chatService.getConversation(conversationId));
     }
 
-    // Get All Conversations of Logged-in User
+
     @GetMapping("/conversations")
     public ResponseEntity<List<ConversationResponse>>
             getMyConversations() {
