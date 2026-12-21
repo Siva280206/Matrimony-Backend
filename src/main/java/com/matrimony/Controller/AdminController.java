@@ -44,7 +44,7 @@ public class AdminController {
         return ResponseEntity.ok(adminService.rejectUser(id));
     }
 
-    @PutMapping("/id}/validate")
+    @PutMapping("/{id}/validate")
     public ResponseEntity<UserResponse> validateUser(
             @PathVariable Long id,
             @RequestBody AdminValidationRequest request) {

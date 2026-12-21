@@ -6,11 +6,12 @@ import com.matrimony.DTO.MessageResponse;
 import com.matrimony.DTO.ConversationResponse;
 import com.matrimony.Service.ChatService;
 
+import org.springframework.context.annotation.Profile;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-
+@Profile("NextPhase")
 @RestController
 @RequestMapping("/api/chats")
 public class ChatController {
