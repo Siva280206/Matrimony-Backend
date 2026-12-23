@@ -37,12 +37,12 @@ public class AdminServiceImpl implements AdminService {
 
     @Override
     public UserResponse approveUser(Long id) {
-        return updateStatus(id, RegistrationStatus.APPROVED, "ADMIN");
+        return updateStatus(id, RegistrationStatus.APPROVED);
     }
 
     @Override
     public UserResponse rejectUser(Long id) {
-        return updateStatus(id, RegistrationStatus.REJECTED, "ADMIN");
+        return updateStatus(id, RegistrationStatus.REJECTED);
     }
 
     @Override
@@ -50,10 +50,7 @@ public class AdminServiceImpl implements AdminService {
         if (request == null || request.getStatus() == null) {
             throw new IllegalArgumentException("Registration status is required (PENDING, APPROVED, or REJECTED)");
         }
-        String updatedBy = (request.getUpdatedBy() != null && !request.getUpdatedBy().isBlank())
-                ? request.getUpdatedBy().trim()
-                : "ADMIN";
-        return updateStatus(id, request.getStatus(), updatedBy);
+        return updateStatus(id, request.getStatus());
     }
 
     @Override
@@ -72,11 +69,11 @@ public class AdminServiceImpl implements AdminService {
                 .toList();
     }
 
-    private UserResponse updateStatus(Long id, RegistrationStatus status, String updatedBy) {
+    private UserResponse updateStatus(Long id, RegistrationStatus status) {
         User user = userRepo.findById(id)
                 .orElseThrow(() -> new RuntimeException("User not found with id: " + id));
         user.setStatus(status);
-        user.setUpdatedBy(updatedBy);
+        user.setUpdatedBy("ADMIN");
 
         User savedUser = userRepo.save(user);
         return UserServiceImpl.mapToResponse(savedUser);

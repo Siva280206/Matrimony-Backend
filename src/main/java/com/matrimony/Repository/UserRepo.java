@@ -10,7 +10,7 @@ import com.matrimony.Model.Gender;
 import com.matrimony.Model.RegistrationStatus;
 import com.matrimony.Model.User;
 
-public interface UserRepo extends JpaRepository<User, Long> {
+public interface UserRepo extends JpaRepository<User,Long> {
 
     Optional<User> findByEmail(String email);
 

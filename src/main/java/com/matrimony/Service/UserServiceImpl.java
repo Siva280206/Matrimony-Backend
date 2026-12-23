@@ -2,9 +2,9 @@ package com.matrimony.Service;
 
 import java.util.List;
 
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import com.matrimony.DTO.UserDeleteRequest;
 import com.matrimony.DTO.UserRegistrationRequest;
 import com.matrimony.DTO.UserReportRequest;
 import com.matrimony.DTO.UserResponse;
@@ -19,11 +19,12 @@ import com.matrimony.Repository.UserRepo;
 public class UserServiceImpl implements UserService {
 
     private final UserRepo userRepo;
-
-    public UserServiceImpl(UserRepo userRepo) {
+    private final PasswordEncoder passEncoder;
+    public UserServiceImpl(UserRepo userRepo, PasswordEncoder passEncoder) {
         this.userRepo = userRepo;
+        this.passEncoder = passEncoder;
     }
-
+  
     @Override
     public UserResponse registerUser(UserRegistrationRequest request) {
         if (request == null) {
@@ -53,7 +54,11 @@ public class UserServiceImpl implements UserService {
         User user = new User();
         user.setFullName(request.getFullName().trim());
         user.setEmail(normalizedEmail);
-        user.setPassword(request.getPassword());
+        //user.setPassword(request.getPassword()); OLD
+
+        user.setPassword(
+            passEncoder.encode(request.getPassword())
+        );
         user.setGender(request.getGender());
         user.setDateOfBirth(request.getDateOfBirth());
         user.setStatus(RegistrationStatus.PENDING);
@@ -108,7 +113,7 @@ public class UserServiceImpl implements UserService {
         User updatedUser = userRepo.save(user);
         return mapToResponse(updatedUser);
     }
-
+/* 
     @Override
     public UserResponse deleteUser(Long id, UserDeleteRequest request) {
         if (request == null) {
@@ -136,6 +141,7 @@ public class UserServiceImpl implements UserService {
         User deactivatedUser = userRepo.save(user);
         return mapToResponse(deactivatedUser);
     }
+        */
 
     @Override
     public UserResponse reportUser(Long reportedUserId, UserReportRequest request) {

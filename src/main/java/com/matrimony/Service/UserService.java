@@ -2,7 +2,7 @@ package com.matrimony.Service;
 
 import java.util.List;
 
-import com.matrimony.DTO.UserDeleteRequest;
+//import com.matrimony.DTO.UserDeleteRequest;
 import com.matrimony.DTO.UserRegistrationRequest;
 import com.matrimony.DTO.UserReportRequest;
 import com.matrimony.DTO.UserResponse;
@@ -16,7 +16,7 @@ public interface UserService {
 
     UserResponse updateUser(Long id, UserUpdateRequest request);
 
-    UserResponse deleteUser(Long id, UserDeleteRequest request);
+   // UserResponse deleteUser(Long id, UserDeleteRequest request);
 
     UserResponse reportUser(Long reportedUserId, UserReportRequest request);
 
