@@ -1,4 +1,4 @@
-package com.matrimony.DTO;
+package com.matrimony.DTO.admin;
 
 import com.matrimony.Model.RegistrationStatus;
 
@@ -10,4 +10,5 @@ import lombok.Setter;
 public class AdminValidationRequest {
 
     private RegistrationStatus status;
+    private String updatedBy;
 }

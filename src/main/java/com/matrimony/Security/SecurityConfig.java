@@ -46,7 +46,7 @@ public class SecurityConfig {
         DaoAuthenticationProvider authenticationProvider =
                 new DaoAuthenticationProvider(userDetailsService);
 
-        authenticationProvider.setPasswordEncoder(passwordEncoder);
+        authenticationProvider.setPasswordEncoder(new BCryptPasswordEncoder());
 
         return new ProviderManager(authenticationProvider);
     }
@@ -79,6 +79,14 @@ public class SecurityConfig {
                 .requestMatchers(
                     HttpMethod.POST,
                     "/api/auth/login"
+                ).permitAll()
+
+                // OpenAPI / Swagger UI
+                .requestMatchers(
+                    "/v3/api-docs/**",
+                    "/swagger-ui/**",
+                    "/swagger-ui.html",
+                    "/error"
                 ).permitAll()
 
                 .requestMatchers("/api/admin/**")

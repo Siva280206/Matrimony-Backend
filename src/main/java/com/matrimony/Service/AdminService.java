@@ -2,10 +2,14 @@ package com.matrimony.Service;
 
 import java.util.List;
 
-import com.matrimony.DTO.AdminValidationRequest;
-import com.matrimony.DTO.UserResponse;
+import com.matrimony.DTO.admin.AdminCreationRequest;
+import com.matrimony.DTO.admin.AdminValidationRequest;
+import com.matrimony.DTO.user.UserResponse;
+import com.matrimony.Model.Admin;
 
 public interface AdminService {
+
+    Admin createAdmin(AdminCreationRequest request);
 
     List<UserResponse> getAllUsers();
 

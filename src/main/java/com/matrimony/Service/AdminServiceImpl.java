@@ -1,22 +1,62 @@
 package com.matrimony.Service;
 
 import java.util.List;
+import java.util.Locale;
 
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import com.matrimony.DTO.AdminValidationRequest;
-import com.matrimony.DTO.UserResponse;
+import com.matrimony.DTO.admin.AdminCreationRequest;
+import com.matrimony.DTO.admin.AdminValidationRequest;
+import com.matrimony.DTO.user.UserResponse;
+import com.matrimony.Model.Admin;
 import com.matrimony.Model.RegistrationStatus;
 import com.matrimony.Model.User;
+import com.matrimony.Repository.AdminRepo;
 import com.matrimony.Repository.UserRepo;
 
 @Service
 public class AdminServiceImpl implements AdminService {
 
     private final UserRepo userRepo;
+    private final AdminRepo adminRepo;
+    private final PasswordEncoder passwordEncoder;
 
-    public AdminServiceImpl(UserRepo userRepo) {
+    public AdminServiceImpl(
+            UserRepo userRepo,
+            AdminRepo adminRepo,
+            PasswordEncoder passwordEncoder) {
         this.userRepo = userRepo;
+        this.adminRepo = adminRepo;
+        this.passwordEncoder = passwordEncoder;
+    }
+
+    @Override
+    public Admin createAdmin(AdminCreationRequest request) {
+        if (request == null) {
+            throw new IllegalArgumentException("Admin creation request body is required");
+        }
+        if (request.getFullName() == null || request.getFullName().isBlank()) {
+            throw new IllegalArgumentException("Full name is required");
+        }
+        if (request.getEmail() == null || request.getEmail().isBlank()) {
+            throw new IllegalArgumentException("Email is required");
+        }
+        if (request.getPassword() == null || request.getPassword().isBlank()) {
+            throw new IllegalArgumentException("Password is required");
+        }
+
+        String normalizedEmail = request.getEmail().trim().toLowerCase(Locale.ROOT);
+        if (adminRepo.existsByEmail(normalizedEmail)) {
+            throw new IllegalArgumentException("Admin email is already registered: " + normalizedEmail);
+        }
+
+        Admin admin = new Admin();
+        admin.setFullName(request.getFullName().trim());
+        admin.setEmail(normalizedEmail);
+        admin.setPassword(passwordEncoder.encode(request.getPassword()));
+
+        return adminRepo.save(admin);
     }
 
     @Override

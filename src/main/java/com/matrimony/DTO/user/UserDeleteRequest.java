@@ -1,4 +1,4 @@
-package com.matrimony.DTO;
+package com.matrimony.DTO.user;
 
 import com.matrimony.Model.DeletionReason;
 

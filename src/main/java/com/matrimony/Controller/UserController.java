@@ -13,10 +13,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.matrimony.DTO.UserRegistrationRequest;
-import com.matrimony.DTO.UserReportRequest;
-import com.matrimony.DTO.UserResponse;
-import com.matrimony.DTO.UserUpdateRequest;
+import com.matrimony.DTO.user.UserRegistrationRequest;
+import com.matrimony.DTO.user.UserReportRequest;
+import com.matrimony.DTO.user.UserResponse;
+import com.matrimony.DTO.user.UserUpdateRequest;
 import com.matrimony.Service.UserService;
 
 @RestController

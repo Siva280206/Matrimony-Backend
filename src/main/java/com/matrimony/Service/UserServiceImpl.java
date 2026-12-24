@@ -5,10 +5,10 @@ import java.util.List;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import com.matrimony.DTO.UserRegistrationRequest;
-import com.matrimony.DTO.UserReportRequest;
-import com.matrimony.DTO.UserResponse;
-import com.matrimony.DTO.UserUpdateRequest;
+import com.matrimony.DTO.user.UserRegistrationRequest;
+import com.matrimony.DTO.user.UserReportRequest;
+import com.matrimony.DTO.user.UserResponse;
+import com.matrimony.DTO.user.UserUpdateRequest;
 import com.matrimony.Model.ActivityStatus;
 import com.matrimony.Model.Gender;
 import com.matrimony.Model.RegistrationStatus;
@@ -95,7 +95,7 @@ public class UserServiceImpl implements UserService {
             if (request.getPassword().isBlank()) {
                 throw new IllegalArgumentException("Password cannot be blank");
             }
-            user.setPassword(request.getPassword());
+            user.setPassword(passEncoder.encode(request.getPassword()));
         }
         if (request.getGender() != null) {
             user.setGender(request.getGender());

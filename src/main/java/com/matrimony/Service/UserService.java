@@ -2,11 +2,11 @@ package com.matrimony.Service;
 
 import java.util.List;
 
-//import com.matrimony.DTO.UserDeleteRequest;
-import com.matrimony.DTO.UserRegistrationRequest;
-import com.matrimony.DTO.UserReportRequest;
-import com.matrimony.DTO.UserResponse;
-import com.matrimony.DTO.UserUpdateRequest;
+//import com.matrimony.DTO.user.UserDeleteRequest;
+import com.matrimony.DTO.user.UserRegistrationRequest;
+import com.matrimony.DTO.user.UserReportRequest;
+import com.matrimony.DTO.user.UserResponse;
+import com.matrimony.DTO.user.UserUpdateRequest;
 
 public interface UserService {
 

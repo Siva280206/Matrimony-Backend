@@ -9,6 +9,7 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
+import com.matrimony.Model.AccountType;
 import com.matrimony.Model.ActivityStatus;
 import com.matrimony.Model.RegistrationStatus;
 import com.matrimony.Model.User;
@@ -16,18 +17,14 @@ import com.matrimony.Model.Admin;
 import com.matrimony.Repository.AdminRepo;
 import com.matrimony.Repository.UserRepo;
 
-@Service
-public class CustomUserDetailsService implements UserDetailsService {
+import lombok.RequiredArgsConstructor;
 
+@Service
+@RequiredArgsConstructor
+public class CustomUserDetailsService implements UserDetailsService {
     private final UserRepo userRepo;
     private final AdminRepo adminRepo;
 
-    public CustomUserDetailsService(
-            UserRepo userRepo,
-            AdminRepo adminRepo) {
-        this.userRepo = userRepo;
-        this.adminRepo = adminRepo;
-    }
 
     @Override
     public UserDetails loadUserByUsername(String loginId)
@@ -39,18 +36,24 @@ public class CustomUserDetailsService implements UserDetailsService {
 
         String[] parts = loginId.split(":", 2);
 
-        String accountType = parts[0].toUpperCase(Locale.ROOT);
+        AccountType accountType;
+        try {
+            accountType = AccountType.valueOf(parts[0].toUpperCase(Locale.ROOT));
+        } catch (IllegalArgumentException ex) {
+            throw new UsernameNotFoundException("Invalid account type");
+        }
+
         String email = parts[1].trim().toLowerCase(Locale.ROOT);
 
         if (email.isBlank()) {
             throw new UsernameNotFoundException("Email is required");
         }
 
-        if ("USER".equals(accountType)) {
+        if (accountType == AccountType.USER) {
             return loadUser(email);
         }
 
-        if ("ADMIN".equals(accountType)) {
+        if (accountType == AccountType.ADMIN) {
             return loadAdmin(email);
         }
 

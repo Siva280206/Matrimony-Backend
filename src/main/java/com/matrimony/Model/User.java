@@ -70,7 +70,7 @@ public class User {
 
     @LastModifiedDate
     @Column(nullable = false)
-    private LocalDateTime updatedAt;
+    private LocalDateTime updatedAt; //DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")
 
     @PrePersist
     public void prePersist() {
