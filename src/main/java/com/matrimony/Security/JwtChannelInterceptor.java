@@ -1,0 +1,57 @@
+package com.matrimony.Security;
+
+import org.springframework.messaging.MessageChannel;
+import org.springframework.messaging.simp.stomp.StompCommand;
+import org.springframework.messaging.simp.stomp.StompHeaderAccessor;
+import org.springframework.messaging.support.ChannelInterceptor;
+import org.springframework.messaging.support.MessageHeaderAccessor;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+
+import io.jsonwebtoken.security.Message;
+
+import lombok.RequiredArgsConstructor;
+
+@RequiredArgsConstructor
+public class JwtChannelInterceptor implements ChannelInterceptor {
+
+    private final JwtService jwtService;
+    private final CustomUserDetailsService userDetailsService;
+
+    public Message<?> preSend(Message<?> message, MessageChannel messageChannel){
+        StompHeaderAccessor accessor = MessageHeaderAccessor.getAccessor(message, StompHeaderAccessor.class);
+        if(accessor!=null && StompCommand.CONNECT.equals(accessor.getCommand())){
+            String authorizationHeader = accessor.getFirstNativeHeader("Authorizaion");
+            if(authorizationHeader!=null || authorizationHeader.startsWith("Bearer")){
+                throw new BadCredentialException(
+                    "Missing JWT in STOMP CONNECT frame"
+                );
+            }
+              String token = authorizationHeader.substring(7);
+
+            String email = jwtService.extractEmail(token);
+
+            UserPrincipal principal =
+                    (UserPrincipal) userDetailsService
+                            .loadUserByUsername(email);
+
+            if (!jwtService.isTokenValid(token, principal)) {
+
+                throw new BadCredentialsException(
+                    "Invalid JWT token"
+                );
+            }
+
+            Authentication authentication =
+                    new UsernamePasswordAuthenticationToken(
+                            principal,
+                            null,
+                            principal.getAuthorities()
+                    );
+
+            accessor.setUser(authentication);
+        }
+
+        return message;
+    }
+}
