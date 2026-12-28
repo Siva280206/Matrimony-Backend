@@ -6,8 +6,10 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 
 @Getter
+@RequiredArgsConstructor
 public class UserPrincipal implements UserDetails {
 
     private final Long id;
@@ -15,21 +17,6 @@ public class UserPrincipal implements UserDetails {
     private final String password;
     private final String accountType;
     private final Collection<? extends GrantedAuthority> authorities;
-
-    public UserPrincipal(
-            Long id,
-            String email,
-            String password,
-            String accountType,
-            Collection<? extends GrantedAuthority> authorities) {
-
-        this.id = id;
-        this.email = email;
-        this.password = password;
-        this.accountType = accountType;
-        this.authorities = authorities;
-    }
-
     // Prefix keeps USER and ADMIN accounts distinct during authentication.
     @Override
     public String getUsername() {
