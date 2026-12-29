@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -17,6 +18,7 @@ import com.matrimony.DTO.admin.AdminValidationRequest;
 import com.matrimony.DTO.user.UserResponse;
 import com.matrimony.Model.Admin;
 import com.matrimony.Service.AdminService;
+import com.matrimony.DTO.user.UserDeleteRequest;
 
 @RestController
 @RequestMapping("/api/admin")
@@ -70,4 +72,16 @@ public class AdminController {
     public ResponseEntity<List<UserResponse>> getRejectedUsers() {
         return ResponseEntity.ok(adminService.getRejectedUsers());
     }
-}
+    @DeleteMapping("/users/delete")
+    public ResponseEntity<UserResponse> deleteUser(
+        @RequestBody UserDeleteRequest drequest
+    ){
+        if(drequest == null) throw new IllegalArgumentException("Null body");
+
+        if (drequest.getDeletionComment() == null || drequest.getDeletionComment().isBlank()) {
+            throw new IllegalArgumentException("Deletion comment is required");
+        }
+
+        return ResponseEntity.ok(adminService.deleteUser(drequest.getId()));
+    }
+}                                          

@@ -1,8 +1,12 @@
 package com.matrimony.Repository;
+import com.matrimony.Model.Message;
 
-import org.springframework.context.annotation.Profile;
+import java.util.List;
 
-@Profile("NextPhase")
-public class MessageRepo {
-    
+import org.springframework.data.jpa.repository.JpaRepository;
+
+
+public interface MessageRepo extends JpaRepository<Message,Long> {
+
+    List<Message> findByConnectionIdOrderBySentAtAsc(Long connectionId);
 }

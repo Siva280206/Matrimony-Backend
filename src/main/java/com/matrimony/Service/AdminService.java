@@ -24,4 +24,6 @@ public interface AdminService {
     List<UserResponse> getApprovedUsers();
 
     List<UserResponse> getRejectedUsers();
+
+    UserResponse deleteUser(Long id);
 }

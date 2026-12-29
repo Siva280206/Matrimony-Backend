@@ -1,8 +1,11 @@
 package com.matrimony.DTO;
 
-import org.springframework.context.annotation.Profile;
+import java.time.LocalDateTime;
 
-@Profile("NextPhase")
-public class MessageResponse {
-    
-}
+public record MessageResponse (
+    Long id,
+    Long connectionId,
+    Long senderId,
+    String content,
+    LocalDateTime createdAt    
+) {}

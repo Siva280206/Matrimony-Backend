@@ -15,14 +15,21 @@ import com.matrimony.Model.RegistrationStatus;
 import com.matrimony.Model.User;
 import com.matrimony.Repository.UserRepo;
 
+import java.time.LocalDate;
+import java.time.Period;
+
+import com.matrimony.Security.Util.SecurityUtil;
+
 @Service
 public class UserServiceImpl implements UserService {
 
     private final UserRepo userRepo;
     private final PasswordEncoder passEncoder;
-    public UserServiceImpl(UserRepo userRepo, PasswordEncoder passEncoder) {
+    private final SecurityUtil securityUtil;
+    public UserServiceImpl(UserRepo userRepo, PasswordEncoder passEncoder, SecurityUtil securityUtil) {
         this.userRepo = userRepo;
         this.passEncoder = passEncoder;
+        this.securityUtil = securityUtil;
     }
   
     @Override
@@ -45,7 +52,15 @@ public class UserServiceImpl implements UserService {
         if (request.getDateOfBirth() == null) {
             throw new IllegalArgumentException("Date of birth is required");
         }
-
+        LocalDate currentDate = LocalDate.now();
+        LocalDate dob = request.getDateOfBirth();
+        Period period = Period.between(dob,currentDate);
+        if(period.getYears()<18){
+            throw new IllegalArgumentException("You must be major !");
+        }
+        if (dob.isAfter(currentDate)) {
+             throw new IllegalArgumentException("Date of birth cannot be in the future.");
+        }
         String normalizedEmail = request.getEmail().trim().toLowerCase();
         if (userRepo.existsByEmail(normalizedEmail)) {
             throw new IllegalArgumentException("Email is already registered: " + normalizedEmail);
@@ -69,20 +84,12 @@ public class UserServiceImpl implements UserService {
         User savedUser = userRepo.save(user);
         return mapToResponse(savedUser);
     }
-
     @Override
-    public UserResponse getUserById(Long id) {
-        User user = userRepo.findById(id)
-                .orElseThrow(() -> new RuntimeException("User not found with id: " + id));
-        return mapToResponse(user);
-    }
-
-    @Override
-    public UserResponse updateUser(Long id, UserUpdateRequest request) {
+    public UserResponse updateUser( UserUpdateRequest request) {
         if (request == null) {
             throw new IllegalArgumentException("Update request body is required");
         }
-
+        Long id = securityUtil.getUserId();
         User user = getActiveUserOrThrow(id);
 
         if (request.getFullName() != null) {

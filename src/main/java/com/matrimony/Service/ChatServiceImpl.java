@@ -1,0 +1,83 @@
+package com.matrimony.Service;
+
+
+
+import com.matrimony.DTO.MessageRequest;
+import com.matrimony.DTO.MessageResponse;
+import com.matrimony.Model.ConnectionRequest;
+import com.matrimony.Model.ConnectionRequestStatus;
+import com.matrimony.Model.Message;
+import com.matrimony.Model.User;
+import com.matrimony.Repository.ConnectionRequestRepo;
+import com.matrimony.Repository.MessageRepo;
+import com.matrimony.Repository.UserRepo;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class ChatServiceImpl implements ChatService {
+
+    private final MessageRepo messageRepository;
+    private final ConnectionRequestRepo connectionRequestRepository;
+    private final UserRepo userRepository;
+
+    @Transactional
+    public MessageResponse endMessage(Long connectionId, Long senderId, MessageRequest request) {
+        ConnectionRequest connection = validateParticipant(connectionId, senderId);
+
+        User sender = userRepository.findById(senderId)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        Message message = new Message();
+        message.setConnection(connection);
+        message.setSender(sender);
+        message.setContent(request.content());
+
+        Message saved = messageRepository.save(message);
+        return toResponseDTO(saved);
+    }
+
+    @Transactional(readOnly = true)
+    public List<MessageResponse> getMessages(Long connectionId, Long currentUserId) {
+        validateParticipant(connectionId, currentUserId);
+
+        return messageRepository.findByConnectionIdOrderBySentAtAsc(connectionId)
+                .stream()
+                .map(this::toResponseDTO)
+                .toList();
+    }
+
+    private ConnectionRequest validateParticipant(Long connectionId, Long userId) {
+        ConnectionRequest connection = connectionRequestRepository.findById(connectionId)
+                .orElseThrow(() -> new RuntimeException("Connection not found"));
+
+       
+        boolean isParticipant = connection.getSender().getId().equals(userId)
+                || connection.getReceiver().getId().equals(userId);
+
+        if (!isParticipant) {
+            throw new RuntimeException("Unauthorized: You are not part of this connection");
+        }
+
+        if (connection.getStatus() != ConnectionRequestStatus.ACCEPTED) {
+             throw new RuntimeException("Connection request is not accepted yet");
+         }
+
+        return connection;
+    }
+
+    private MessageResponse toResponseDTO(Message message) {
+        return new MessageResponse(
+                message.getId(),
+                message.getConnection().getId(),
+                message.getSender().getId(),
+                message.getContent(),
+                message.getSentAt()
+        );
+    }
+}
+

@@ -1,9 +1,11 @@
 
 package com.matrimony.Service;
+import java.util.List;
 
-import org.springframework.context.annotation.Profile;
+import com.matrimony.DTO.MessageRequest;
+import com.matrimony.DTO.MessageResponse;
 
-@Profile("NextPhase")
 public interface ChatService {
-
+    public MessageResponse endMessage(Long connectionId, Long senderId, MessageRequest request);
+    public List<MessageResponse> getMessages(Long connectionId, Long currentUserId);
 }

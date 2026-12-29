@@ -9,8 +9,10 @@ import org.springframework.stereotype.Service;
 import com.matrimony.DTO.admin.AdminCreationRequest;
 import com.matrimony.DTO.admin.AdminValidationRequest;
 import com.matrimony.DTO.user.UserResponse;
+import com.matrimony.Model.ActivityStatus;
 import com.matrimony.Model.Admin;
 import com.matrimony.Model.RegistrationStatus;
+import com.matrimony.Model.DeletionReason;
 import com.matrimony.Model.User;
 import com.matrimony.Repository.AdminRepo;
 import com.matrimony.Repository.UserRepo;
@@ -117,5 +119,15 @@ public class AdminServiceImpl implements AdminService {
 
         User savedUser = userRepo.save(user);
         return UserServiceImpl.mapToResponse(savedUser);
+    }
+
+    @Override
+    public UserResponse deleteUser(Long id){
+        User user = userRepo.findById(id).orElseThrow(() -> new RuntimeException("User not found with id: " + id));
+        user.setActivity(ActivityStatus.INACTIVE);
+        user.setStatus(RegistrationStatus.REJECTED);
+        user.setDeletionReason(DeletionReason.ADMIN);
+        User savedUser = userRepo.save(user);
+        return  UserServiceImpl.mapToResponse(savedUser);
     }
 }
