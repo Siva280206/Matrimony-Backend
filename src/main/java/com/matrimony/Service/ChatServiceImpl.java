@@ -2,6 +2,11 @@ package com.matrimony.Service;
 
 
 
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import com.matrimony.DTO.MessageRequest;
 import com.matrimony.DTO.MessageResponse;
 import com.matrimony.Model.ActivityStatus;
@@ -13,11 +18,8 @@ import com.matrimony.Model.User;
 import com.matrimony.Repository.ConnectionRequestRepo;
 import com.matrimony.Repository.MessageRepo;
 import com.matrimony.Repository.UserRepo;
-import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
+import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
@@ -51,7 +53,7 @@ public class ChatServiceImpl implements ChatService {
         Message saved = messageRepository.save(message);
         return toResponseDTO(saved);
     }
-
+    @Override
     @Transactional(readOnly = true)
     public List<MessageResponse> getMessages(Long connectionId, Long currentUserId) {
         validateParticipant(connectionId, currentUserId);

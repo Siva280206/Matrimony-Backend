@@ -2,7 +2,6 @@ package com.matrimony.Service;
 
 import java.util.List;
 
-//import com.matrimony.DTO.user.UserDeleteRequest;
 import com.matrimony.DTO.user.UserRegistrationRequest;
 import com.matrimony.DTO.user.UserReportRequest;
 import com.matrimony.DTO.user.UserResponse;

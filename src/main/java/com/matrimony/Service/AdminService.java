@@ -2,6 +2,7 @@ package com.matrimony.Service;
 
 import java.util.List;
 
+import com.matrimony.DTO.Connection.ConnectionRequestResponse;
 import com.matrimony.DTO.admin.AdminCreationRequest;
 import com.matrimony.DTO.admin.AdminValidationRequest;
 import com.matrimony.DTO.user.UserDeleteRequest;
@@ -27,4 +28,6 @@ public interface AdminService {
     List<UserResponse> getRejectedUsers();
 
     UserResponse deleteUser(UserDeleteRequest request);
+
+    List<ConnectionRequestResponse> getConnections();
 }

@@ -11,9 +11,9 @@ import org.springframework.stereotype.Service;
 
 import com.matrimony.Model.AccountType;
 import com.matrimony.Model.ActivityStatus;
+import com.matrimony.Model.Admin;
 import com.matrimony.Model.RegistrationStatus;
 import com.matrimony.Model.User;
-import com.matrimony.Model.Admin;
 import com.matrimony.Repository.AdminRepo;
 import com.matrimony.Repository.UserRepo;
 

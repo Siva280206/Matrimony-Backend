@@ -5,34 +5,33 @@ import java.util.Locale;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+import com.matrimony.DTO.Connection.ConnectionRequestResponse;
 import com.matrimony.DTO.admin.AdminCreationRequest;
 import com.matrimony.DTO.admin.AdminValidationRequest;
 import com.matrimony.DTO.user.UserDeleteRequest;
 import com.matrimony.DTO.user.UserResponse;
 import com.matrimony.Model.ActivityStatus;
 import com.matrimony.Model.Admin;
-import com.matrimony.Model.RegistrationStatus;
+import com.matrimony.Model.ConnectionRequest;
 import com.matrimony.Model.DeletionReason;
+import com.matrimony.Model.RegistrationStatus;
 import com.matrimony.Model.User;
 import com.matrimony.Repository.AdminRepo;
+import com.matrimony.Repository.ConnectionRequestRepo;
 import com.matrimony.Repository.UserRepo;
 
+import lombok.RequiredArgsConstructor;
+
 @Service
+@RequiredArgsConstructor
 public class AdminServiceImpl implements AdminService {
 
     private final UserRepo userRepo;
     private final AdminRepo adminRepo;
     private final PasswordEncoder passwordEncoder;
-
-    public AdminServiceImpl(
-            UserRepo userRepo,
-            AdminRepo adminRepo,
-            PasswordEncoder passwordEncoder) {
-        this.userRepo = userRepo;
-        this.adminRepo = adminRepo;
-        this.passwordEncoder = passwordEncoder;
-    }
+    private final ConnectionRequestRepo connectionRequestRepo;
 
     @Override
     public Admin createAdmin(AdminCreationRequest request) {
@@ -133,5 +132,23 @@ public class AdminServiceImpl implements AdminService {
         user.setUpdatedBy("ADMIN");
         User savedUser = userRepo.save(user);
         return  UserServiceImpl.mapToResponse(savedUser);
+    }
+    @Override
+    @Transactional(readOnly = true)
+    public List<ConnectionRequestResponse> getConnections(){
+        List<ConnectionRequest>  userResponse = connectionRequestRepo.findAll();
+        return userResponse.stream()
+            .map((t)->mapToConnectionRequestResponse(t))
+            .toList();
+    }
+    private ConnectionRequestResponse mapToConnectionRequestResponse(ConnectionRequest req){
+        ConnectionRequestResponse response = new ConnectionRequestResponse(
+            req.getId(),
+            req.getSender().getId(),
+            req.getReceiver().getId(),
+            req.getStatus(),
+            req.getCreatedAt()
+        );
+        return response;
     }
 }

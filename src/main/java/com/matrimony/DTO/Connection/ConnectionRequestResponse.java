@@ -10,4 +10,5 @@ public record ConnectionRequestResponse(
         Long receiverId,
         ConnectionRequestStatus status,
         LocalDateTime createdAt
-) {}
+)
+{}
