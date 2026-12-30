@@ -77,11 +77,12 @@ public class AdminController {
         @RequestBody UserDeleteRequest drequest
     ){
         if(drequest == null) throw new IllegalArgumentException("Null body");
+        if(drequest.getId() == null) throw new IllegalArgumentException("User ID is required");
 
         if (drequest.getDeletionComment() == null || drequest.getDeletionComment().isBlank()) {
             throw new IllegalArgumentException("Deletion comment is required");
         }
 
-        return ResponseEntity.ok(adminService.deleteUser(drequest.getId()));
+        return ResponseEntity.ok(adminService.deleteUser(drequest));
     }
 }                                          

@@ -33,10 +33,14 @@ public class JwtChannelInterceptor implements ChannelInterceptor {
               String token = authorizationHeader.substring(7);
 
             String email = jwtService.extractEmail(token);
+            String accountType = jwtService.extractAccountType(token);
+            if (email == null || accountType == null) {
+                throw new BadCredentialsException("Invalid JWT token claims");
+            }
 
             UserPrincipal principal =
                     (UserPrincipal) userDetailsService
-                            .loadUserByUsername(email);
+                            .loadUserByUsername(accountType + ":" + email);
 
             if (!jwtService.isTokenValid(token, principal)) {
 

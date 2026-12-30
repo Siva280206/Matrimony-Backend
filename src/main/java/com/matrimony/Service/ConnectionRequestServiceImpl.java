@@ -72,6 +72,11 @@ public class ConnectionRequestServiceImpl
                     "You cannot send a connection request to yourself");
         }
 
+        if (sender.getGender() == receiver.getGender()) {
+            throw new IllegalArgumentException(
+                    "Connection requests can only be sent to opposite gender users");
+        }
+
         // Check existing request in the same direction
         if (connectionRequestRepo
                 .findBySenderAndReceiverAndStatus(
@@ -161,6 +166,8 @@ public class ConnectionRequestServiceImpl
             throw new IllegalArgumentException(
                     "You cannot reject your own request");
         }
+
+        validateEligibleUser(receiver);
 
         ConnectionRequest request = connectionRequestRepo
                 .findBySenderAndReceiverAndStatus(

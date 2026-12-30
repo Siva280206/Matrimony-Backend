@@ -54,12 +54,12 @@ public class UserServiceImpl implements UserService {
         }
         LocalDate currentDate = LocalDate.now();
         LocalDate dob = request.getDateOfBirth();
+        if (dob.isAfter(currentDate)) {
+            throw new IllegalArgumentException("Date of birth cannot be in the future.");
+        }
         Period period = Period.between(dob,currentDate);
         if(period.getYears()<18){
             throw new IllegalArgumentException("You must be major !");
-        }
-        if (dob.isAfter(currentDate)) {
-             throw new IllegalArgumentException("Date of birth cannot be in the future.");
         }
         String normalizedEmail = request.getEmail().trim().toLowerCase();
         if (userRepo.existsByEmail(normalizedEmail)) {
@@ -104,11 +104,16 @@ public class UserServiceImpl implements UserService {
             }
             user.setPassword(passEncoder.encode(request.getPassword()));
         }
-        if (request.getGender() != null) {
-            user.setGender(request.getGender());
-        }
         if (request.getDateOfBirth() != null) {
-            user.setDateOfBirth(request.getDateOfBirth());
+            LocalDate currentDate = LocalDate.now();
+            LocalDate dob = request.getDateOfBirth();
+            if (dob.isAfter(currentDate)) {
+                throw new IllegalArgumentException("Date of birth cannot be in the future.");
+            }
+            if (Period.between(dob, currentDate).getYears() < 18) {
+                throw new IllegalArgumentException("You must be major !");
+            }
+            user.setDateOfBirth(dob);
         }
 
         if (request.getUpdatedBy() != null && !request.getUpdatedBy().isBlank()) {
@@ -152,14 +157,12 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserResponse reportUser(Long reportedUserId, UserReportRequest request) {
-        if (request == null || request.getReporterId() == null) {
-            throw new IllegalArgumentException("Reporter ID is required");
-        }
-        if (request.getReporterId().equals(reportedUserId)) {
+        Long reporterId = securityUtil.getUserId();
+        if (reporterId.equals(reportedUserId)) {
             throw new IllegalArgumentException("A user cannot report themselves");
         }
 
-        User reporter = getActiveUserOrThrow(request.getReporterId());
+        User reporter = getActiveUserOrThrow(reporterId);
         User reportedUser = getActiveUserOrThrow(reportedUserId);
 
         int newReportCount = reportedUser.getReportCount() + 1;
@@ -191,7 +194,11 @@ public class UserServiceImpl implements UserService {
                 .map(UserServiceImpl::mapToResponse)
                 .toList();
     }
-
+    @Override
+    public UserResponse getUserById(Long id) {
+        User user = getActiveUserOrThrow(id);
+        return mapToResponse(user);
+    }
     private User getActiveUserOrThrow(Long id) {
         User user = userRepo.findById(id)
                 .orElseThrow(() -> new RuntimeException("User not found with id: " + id));

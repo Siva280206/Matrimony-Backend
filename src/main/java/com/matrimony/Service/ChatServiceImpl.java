@@ -4,9 +4,11 @@ package com.matrimony.Service;
 
 import com.matrimony.DTO.MessageRequest;
 import com.matrimony.DTO.MessageResponse;
+import com.matrimony.Model.ActivityStatus;
 import com.matrimony.Model.ConnectionRequest;
 import com.matrimony.Model.ConnectionRequestStatus;
 import com.matrimony.Model.Message;
+import com.matrimony.Model.RegistrationStatus;
 import com.matrimony.Model.User;
 import com.matrimony.Repository.ConnectionRequestRepo;
 import com.matrimony.Repository.MessageRepo;
@@ -27,15 +29,24 @@ public class ChatServiceImpl implements ChatService {
 
     @Transactional
     public MessageResponse endMessage(Long connectionId, Long senderId, MessageRequest request) {
+        if (request == null || request.content() == null || request.content().isBlank()) {
+            throw new IllegalArgumentException("Message content cannot be empty");
+        }
+
         ConnectionRequest connection = validateParticipant(connectionId, senderId);
 
         User sender = userRepository.findById(senderId)
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
+        if (sender.getActivity() != ActivityStatus.ACTIVE
+                || sender.getStatus() != RegistrationStatus.APPROVED) {
+            throw new IllegalStateException("Only approved and active users can send messages");
+        }
+
         Message message = new Message();
         message.setConnection(connection);
         message.setSender(sender);
-        message.setContent(request.content());
+        message.setContent(request.content().trim());
 
         Message saved = messageRepository.save(message);
         return toResponseDTO(saved);
@@ -52,6 +63,10 @@ public class ChatServiceImpl implements ChatService {
     }
 
     private ConnectionRequest validateParticipant(Long connectionId, Long userId) {
+        if (connectionId == null || userId == null) {
+            throw new IllegalArgumentException("Connection ID and user ID are required");
+        }
+
         ConnectionRequest connection = connectionRequestRepository.findById(connectionId)
                 .orElseThrow(() -> new RuntimeException("Connection not found"));
 

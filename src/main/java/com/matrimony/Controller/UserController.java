@@ -47,7 +47,7 @@ public class UserController {
     }
 
 
-    @PutMapping("/{id}")
+    @PutMapping
     public ResponseEntity<UserResponse> updateUser(
             @RequestBody UserUpdateRequest request) {
 
