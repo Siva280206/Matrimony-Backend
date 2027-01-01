@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.matrimony.DTO.MessageResponse;
+import com.matrimony.DTO.message.MessageResponse;
 import com.matrimony.Security.Util.SecurityUtil;
 import com.matrimony.Service.ChatService;
 

@@ -1,4 +1,4 @@
-package com.matrimony.DTO;
+package com.matrimony.DTO.message;
 
 import java.time.LocalDateTime;
 

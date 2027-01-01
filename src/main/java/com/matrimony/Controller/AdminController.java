@@ -13,13 +13,12 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.matrimony.DTO.Connection.ConnectionRequestResponse;
 import com.matrimony.DTO.admin.AdminCreationRequest;
 import com.matrimony.DTO.admin.AdminValidationRequest;
+import com.matrimony.DTO.connection.ConnectionRequestResponse;
 import com.matrimony.DTO.user.UserDeleteRequest;
 import com.matrimony.DTO.user.UserResponse;
 import com.matrimony.Model.Admin;
-import com.matrimony.Repository.ConnectionRequestRepo;
 import com.matrimony.Service.AdminService;
 
 import lombok.RequiredArgsConstructor;
@@ -30,7 +29,6 @@ import lombok.RequiredArgsConstructor;
 public class AdminController {
 
     private final AdminService adminService;
-    private final ConnectionRequestRepo connectionRequestRepo;
 
     @PostMapping("/create")
     public ResponseEntity<Admin> createAdmin(

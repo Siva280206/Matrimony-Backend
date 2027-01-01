@@ -7,14 +7,14 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.matrimony.DTO.MessageRequest;
-import com.matrimony.DTO.MessageResponse;
-import com.matrimony.Model.ActivityStatus;
+import com.matrimony.DTO.message.MessageRequest;
+import com.matrimony.DTO.message.MessageResponse;
 import com.matrimony.Model.ConnectionRequest;
-import com.matrimony.Model.ConnectionRequestStatus;
 import com.matrimony.Model.Message;
-import com.matrimony.Model.RegistrationStatus;
 import com.matrimony.Model.User;
+import com.matrimony.Model.Enum.ActivityStatus;
+import com.matrimony.Model.Enum.ConnectionRequestStatus;
+import com.matrimony.Model.Enum.RegistrationStatus;
 import com.matrimony.Repository.ConnectionRequestRepo;
 import com.matrimony.Repository.MessageRepo;
 import com.matrimony.Repository.UserRepo;
@@ -29,8 +29,9 @@ public class ChatServiceImpl implements ChatService {
     private final ConnectionRequestRepo connectionRequestRepository;
     private final UserRepo userRepository;
 
+    @Override
     @Transactional
-    public MessageResponse endMessage(Long connectionId, Long senderId, MessageRequest request) {
+    public MessageResponse sendMessage(Long connectionId, Long senderId, MessageRequest request) {
         if (request == null || request.content() == null || request.content().isBlank()) {
             throw new IllegalArgumentException("Message content cannot be empty");
         }

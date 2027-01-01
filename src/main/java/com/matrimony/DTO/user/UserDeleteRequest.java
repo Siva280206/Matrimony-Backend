@@ -1,6 +1,6 @@
 package com.matrimony.DTO.user;
 
-import com.matrimony.Model.DeletionReason;
+import com.matrimony.Model.Enum.DeletionReason;
 
 import lombok.Getter;
 import lombok.Setter;

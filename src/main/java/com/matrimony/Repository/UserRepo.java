@@ -5,10 +5,10 @@ import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import com.matrimony.Model.ActivityStatus;
-import com.matrimony.Model.Gender;
-import com.matrimony.Model.RegistrationStatus;
 import com.matrimony.Model.User;
+import com.matrimony.Model.Enum.ActivityStatus;
+import com.matrimony.Model.Enum.Gender;
+import com.matrimony.Model.Enum.RegistrationStatus;
 
 public interface UserRepo extends JpaRepository<User,Long> {
 

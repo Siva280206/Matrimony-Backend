@@ -5,11 +5,11 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.matrimony.Model.ActivityStatus;
 import com.matrimony.Model.ConnectionRequest;
-import com.matrimony.Model.ConnectionRequestStatus;
-import com.matrimony.Model.RegistrationStatus;
 import com.matrimony.Model.User;
+import com.matrimony.Model.Enum.ActivityStatus;
+import com.matrimony.Model.Enum.ConnectionRequestStatus;
+import com.matrimony.Model.Enum.RegistrationStatus;
 import com.matrimony.Repository.ConnectionRequestRepo;
 import com.matrimony.Repository.UserRepo;
 import com.matrimony.Security.UserPrincipal;

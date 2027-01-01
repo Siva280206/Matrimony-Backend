@@ -1,6 +1,6 @@
 package com.matrimony.DTO.admin;
 
-import com.matrimony.Model.RegistrationStatus;
+import com.matrimony.Model.Enum.RegistrationStatus;
 
 import lombok.Getter;
 import lombok.Setter;

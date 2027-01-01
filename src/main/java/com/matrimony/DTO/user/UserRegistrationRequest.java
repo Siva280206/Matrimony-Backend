@@ -2,7 +2,7 @@ package com.matrimony.DTO.user;
 
 import java.time.LocalDate;
 
-import com.matrimony.Model.Gender;
+import com.matrimony.Model.Enum.Gender;
 
 import lombok.Getter;
 import lombok.Setter;

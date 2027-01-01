@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.matrimony.DTO.Connection.ConnectionRequestResponse;
+import com.matrimony.DTO.connection.ConnectionRequestResponse;
 import com.matrimony.Model.ConnectionRequest;
 import com.matrimony.Service.ConnectionRequestService;
 

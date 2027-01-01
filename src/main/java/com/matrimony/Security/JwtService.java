@@ -3,8 +3,9 @@ package com.matrimony.Security;
 import java.security.Key;
 import java.util.Date;
 
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+
+import com.matrimony.Security.Util.JwtProperties;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
@@ -12,17 +13,16 @@ import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 
 @Service
+
 public class JwtService {
 
     private final Key signingKey;
     private final long expirationMillis;
 
-    public JwtService(
-        @Value("${jwt.secret}")String secret,
-        @Value("${jwt.expiration}")long expirationMillis){
-            byte[] keyBytes = Decoders.BASE64.decode(secret);
+    public JwtService(JwtProperties properties){
+            byte[] keyBytes = Decoders.BASE64.decode(properties.secret());
             this.signingKey = Keys.hmacShaKeyFor(keyBytes);
-            this.expirationMillis = expirationMillis;
+            this.expirationMillis = properties.expiration();
     }
 
     public String generateToken(UserPrincipal principal) {

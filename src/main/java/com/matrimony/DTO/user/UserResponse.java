@@ -3,10 +3,10 @@ package com.matrimony.DTO.user;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
-import com.matrimony.Model.ActivityStatus;
-import com.matrimony.Model.DeletionReason;
-import com.matrimony.Model.Gender;
-import com.matrimony.Model.RegistrationStatus;
+import com.matrimony.Model.Enum.ActivityStatus;
+import com.matrimony.Model.Enum.DeletionReason;
+import com.matrimony.Model.Enum.Gender;
+import com.matrimony.Model.Enum.RegistrationStatus;
 
 import lombok.Getter;
 import lombok.Setter;

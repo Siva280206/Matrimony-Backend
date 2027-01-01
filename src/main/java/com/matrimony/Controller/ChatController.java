@@ -9,8 +9,8 @@ import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.stereotype.Controller;
 
-import com.matrimony.DTO.MessageRequest;
-import com.matrimony.DTO.MessageResponse;
+import com.matrimony.DTO.message.MessageRequest;
+import com.matrimony.DTO.message.MessageResponse;
 import com.matrimony.Security.UserPrincipal;
 import com.matrimony.Service.ChatService;
 
@@ -33,7 +33,7 @@ public class ChatController {
         UserPrincipal currentUser = extractUserPrincipal(principal);
 
         // Saves to PostgreSQL and validates connection status & participants
-        MessageResponse savedMessage = chatService.endMessage(
+        MessageResponse savedMessage = chatService.sendMessage(
                 connectionId,
                 currentUser.getId(),
                 request

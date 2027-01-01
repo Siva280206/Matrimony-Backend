@@ -1,7 +1,7 @@
 package com.matrimony.Repository;
 import com.matrimony.Model.ConnectionRequest;
-import com.matrimony.Model.ConnectionRequestStatus;
 import com.matrimony.Model.User;
+import com.matrimony.Model.Enum.ConnectionRequestStatus;
 
 import java.util.Optional;
 import java.util.List;
@@ -26,6 +26,11 @@ public interface ConnectionRequestRepo extends JpaRepository<ConnectionRequest,L
     boolean existsBySenderAndReceiverAndStatus(
     User sender,
     User receiver,
+    ConnectionRequestStatus status
+);
+boolean existsBySenderIdAndReceiverIdAndStatus(
+    Long senderId,
+    Long receiverId,
     ConnectionRequestStatus status
 );
 

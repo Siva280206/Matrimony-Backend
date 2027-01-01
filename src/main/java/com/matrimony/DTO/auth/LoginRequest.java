@@ -1,6 +1,6 @@
 package com.matrimony.DTO.auth;
 
-import com.matrimony.Model.AccountType;
+import com.matrimony.Model.Enum.AccountType;
 
 import lombok.Getter;
 import lombok.Setter;

@@ -6,6 +6,11 @@ import java.time.LocalDateTime;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
+import com.matrimony.Model.Enum.ActivityStatus;
+import com.matrimony.Model.Enum.DeletionReason;
+import com.matrimony.Model.Enum.Gender;
+import com.matrimony.Model.Enum.RegistrationStatus;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EntityListeners;

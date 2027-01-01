@@ -1,8 +1,8 @@
-package com.matrimony.DTO.Connection;
+package com.matrimony.DTO.connection;
 
 import java.time.LocalDateTime;
 
-import com.matrimony.Model.ConnectionRequestStatus;
+import com.matrimony.Model.Enum.ConnectionRequestStatus;
 
 public record ConnectionRequestResponse(
         Long id,

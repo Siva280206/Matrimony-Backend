@@ -9,10 +9,10 @@ import com.matrimony.DTO.user.UserRegistrationRequest;
 import com.matrimony.DTO.user.UserReportRequest;
 import com.matrimony.DTO.user.UserResponse;
 import com.matrimony.DTO.user.UserUpdateRequest;
-import com.matrimony.Model.ActivityStatus;
-import com.matrimony.Model.Gender;
-import com.matrimony.Model.RegistrationStatus;
 import com.matrimony.Model.User;
+import com.matrimony.Model.Enum.ActivityStatus;
+import com.matrimony.Model.Enum.Gender;
+import com.matrimony.Model.Enum.RegistrationStatus;
 import com.matrimony.Repository.UserRepo;
 
 import java.time.LocalDate;
@@ -26,10 +26,13 @@ public class UserServiceImpl implements UserService {
     private final UserRepo userRepo;
     private final PasswordEncoder passEncoder;
     private final SecurityUtil securityUtil;
-    public UserServiceImpl(UserRepo userRepo, PasswordEncoder passEncoder, SecurityUtil securityUtil) {
+    private final UserProfileService userProfileService;
+
+    public UserServiceImpl(UserRepo userRepo, PasswordEncoder passEncoder, SecurityUtil securityUtil, UserProfileService userProfileService) {
         this.userRepo = userRepo;
         this.passEncoder = passEncoder;
         this.securityUtil = securityUtil;
+        this.userProfileService = userProfileService;
     }
   
     @Override
@@ -82,6 +85,7 @@ public class UserServiceImpl implements UserService {
         user.setUpdatedBy(normalizedEmail);
 
         User savedUser = userRepo.save(user);
+        userProfileService.createEmptyProfile(savedUser);
         return mapToResponse(savedUser);
     }
     @Override

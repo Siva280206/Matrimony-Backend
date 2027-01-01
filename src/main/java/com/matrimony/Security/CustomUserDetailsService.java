@@ -9,11 +9,11 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
-import com.matrimony.Model.AccountType;
-import com.matrimony.Model.ActivityStatus;
 import com.matrimony.Model.Admin;
-import com.matrimony.Model.RegistrationStatus;
 import com.matrimony.Model.User;
+import com.matrimony.Model.Enum.AccountType;
+import com.matrimony.Model.Enum.ActivityStatus;
+import com.matrimony.Model.Enum.RegistrationStatus;
 import com.matrimony.Repository.AdminRepo;
 import com.matrimony.Repository.UserRepo;
 

@@ -2,6 +2,9 @@ package com.matrimony.Model;
 import jakarta.persistence.*;
 
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+
+import com.matrimony.Model.Enum.ConnectionRequestStatus;
+
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.annotation.CreatedDate;
 

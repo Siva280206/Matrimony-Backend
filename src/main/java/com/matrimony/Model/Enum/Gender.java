@@ -1,4 +1,4 @@
-package com.matrimony.Model;
+package com.matrimony.Model.Enum;
 
 public enum Gender {
     MALE,

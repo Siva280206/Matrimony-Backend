@@ -10,7 +10,6 @@ import org.springframework.security.authentication.ProviderManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -55,7 +54,7 @@ public class SecurityConfig {
 
         http
             // JWT is sent through the Authorization header
-            .csrf(AbstractHttpConfigurer::disable)
+            .csrf((csrf)->csrf.disable())
 
             // No HTTP session
             .sessionManagement(session ->
@@ -102,8 +101,8 @@ public class SecurityConfig {
             )
 
             // Disable default browser-based authentication
-            .formLogin(AbstractHttpConfigurer::disable)
-            .httpBasic(AbstractHttpConfigurer::disable)
+            .formLogin(form->form.disable())
+            .httpBasic(basic->basic.disable())
 
             // Register our JWT filter
             .addFilterBefore(
